@@ -1,4 +1,6 @@
 
+import utils.transport
+import utils.session
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.firebase.firebase_config import db
@@ -7,6 +9,7 @@ from app.routes.apiary import router as apiary_router
 from app.routes.wild_bee_report import router as wild_bee_router
 from app.routes.environment import router as environment_router
 from app.routes.sensor_data import router as sensor_data_router
+from app.routes.acoustic import router as acoustic_router
 
 app = FastAPI(
     title="Smart Beehive API",
@@ -28,6 +31,7 @@ app.include_router(apiary_router, prefix="/api/v1")
 app.include_router(wild_bee_router, prefix="/api/v1")
 app.include_router(environment_router, prefix="/api/v1")
 app.include_router(sensor_data_router, prefix="/api/v1")
+app.include_router(acoustic_router, prefix="/api/v1")
 
 @app.get("/")
 def home():
